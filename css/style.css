@@ -21,6 +21,7 @@ color: white;
     background: linear-gradient(to right, #292E49, #536976); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
     border-radius: 10px;
     padding: 1rem;
+    position: relative;
 }
 
 .mobile-container .header-phone{
@@ -58,6 +59,7 @@ color: white;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
+
 .search-filter-part{
     display: flex;
     justify-content: space-between;
@@ -83,13 +85,14 @@ color: white;
  font-size: 1.4rem;
 }
 .search-bar input{
-    width: 90%;
+    width: 95%;
     padding: 6px 0;
     font-size: 1rem;
     border-radius: 10px;
     text-indent: 10px;
     padding-right: 10px;
     border: none;
+    z-index: 1;
 }
 .search-bar input:focus{
 
@@ -97,19 +100,6 @@ color: white;
     outline: none;
 }
 
-
-.search-bar  i{
-    color: black;
-    position: absolute;
-    top: 15%; 
-    left: 88%;
-    font-size: larger;
-}
-
-.search-bar input:focus + i{
- display: none; 
- 
-}
 .header-recommanded{
     display: flex;
     align-items: center;
@@ -120,6 +110,11 @@ color: white;
     opacity: 0.5;
     font-size: 0.8rem;
     cursor: pointer;
+    
+}
+
+.header-recommanded .more-recommanded:hover{
+text-decoration: underline;
 }
 .recommanded-part .recommanded-part-title{
     font-size: 1.3rem;
@@ -135,8 +130,9 @@ color: white;
 }
 
 .recommanded-part .img-fav{
-    width: 100%;
+    width: 40%;
     margin-right: 1rem;
+
 }
 
 .recommanded-part .img-fav img{
@@ -144,11 +140,16 @@ color: white;
     height: 12rem;
     border-radius: 10px;
     opacity: 0.8;
+    cursor: pointer;
+}
+.recommanded-part .meal-fav .meal-fav-info {
+   width: 60%;
+
 }
 .recommanded-part .meal-fav .meal-fav-info *{
     margin-bottom: 0.5rem;
     text-align: left;
-
+  
 }
 
 .recommanded-part .meal-fav .meal-fav-info .header-fav{
@@ -157,11 +158,14 @@ color: white;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
-.recommanded-part .meal-fav .meal-fav-info .fa-star, .recommanded-part .meal-fav .meal-fav-info  .num-ev{
-    color: yellow;
-}
+
 .recommanded-part .meal-fav .meal-fav-info .fav-desc{
  line-height: 1.5rem;
+ display: -webkit-box;
+ -webkit-line-clamp:4;           /* Limits to 2 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .recommanded-part .meal-fav .meal-fav-info .fav-footer{
     display: flex;
@@ -290,7 +294,8 @@ text-align: end;
 }
 
 .evaluated-meal .fa-star{
-    color: yellow;
+    /* color: yellow; */
+    cursor: pointer;
 }
 
 .meals-body .meal-body .fa-meal-body{
@@ -307,3 +312,264 @@ margin: 0.5rem 0;
 font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 
 }
+
+#starId{
+    cursor: pointer;
+}
+
+.active{
+    color: yellow;
+}
+
+#searchID{
+    cursor: pointer;
+}
+
+.search-list{
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+  background: #bdc3c7;  /* fallback for old browsers */
+  background: -webkit-linear-gradient(to left, #2c3e50, #bdc3c7);  /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(to left, #2c3e50, #bdc3c7); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  /* width: 85%; */
+  /* margin: auto; */
+  border-radius: 10px;
+  overflow: auto;
+
+}
+
+.hidden{
+    opacity: 0;
+    display: none;
+    pointer-events: none;
+}
+
+.search-list {
+    display: flex;
+    flex-direction: column;
+    color: black;
+    padding: 10px;
+}
+.meal-ele{
+   display: flex;
+   flex-direction: column;
+
+   width: 100%;
+ 
+}
+
+.meal-ele .container-header{
+   width: 100%;
+   height: 100px;
+   display: flex;
+   
+}
+.meal-ele .container-header .iconImage{
+    /* width: 100%; */
+    height: 100%;
+    margin-right: 1rem;
+}
+.meal-ele .container-header .iconImage img{
+   width: 100px;
+   height: 100px;
+   border-radius: 20px;
+   /* opacity: 0.8; */
+}
+.desc-search{
+    margin: 1rem 0 2rem;
+  overflow: hidden;
+   line-height: 1.5rem;
+   display: -webkit-box;
+ -webkit-line-clamp:4;           /* Limits to 2 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desc-search::first-letter{
+    color:red ;
+    font-size: 25px;
+}
+
+.meal-title a{
+    text-decoration: none;
+}
+#closeButton{
+    position: absolute;
+    padding: 10px;
+    background: transparent;
+    color: white;
+    border-radius: 50%;
+    border: 2px solid white;
+    top: 10px;
+    right: 10px;
+}
+
+.search-part{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4rem 0;
+}
+.search-part button{
+   
+    background: transparent;
+    color:whitesmoke;
+    padding: 10px;
+    /* border:1px solid rgba(207, 200, 200, 0.799); */
+    /* border-radius: 5px; */
+    border: none;
+}
+.search-part button i{
+ font-size: 1.4rem;
+}
+
+.mealInfo{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #16222A;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to left, #3A6073, #16222A);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to left, #3A6073, #16222A); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+
+.container-meal-info{
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+  
+}
+ .container-meal-info .iconImage{  
+    margin: 5rem 5rem 1rem 5rem;
+
+}
+
+.container-meal-info .iconImage img{
+   width: 100%;
+   border-radius: 30px;
+}
+.container-meal-info  .infoMeal{
+text-align: center;
+}
+
+.container-meal-info  .infoMeal div{
+font-size: larger;
+font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.container-meal-info  .infoMeal h3{
+margin-bottom: 1rem;
+font-size: 2rem;
+color: rgba(252, 34, 252, 0.632);
+font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.desc-search-meal-info{
+   margin: 1rem 0 2rem;
+   overflow: hidden;
+   line-height: 1.5rem;
+   display: -webkit-box;
+   -webkit-line-clamp:7;           /* Limits to 2 lines */
+   -webkit-box-orient: vertical;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   padding: 0 20px;
+}
+
+.mealInfo-ingredients-title{
+text-align: center;
+margin: 1rem 0;
+font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+font-size: 25px;
+text-transform: uppercase;
+letter-spacing: 4px;
+}
+.mealInfo-ingreds{
+    list-style: none;
+    width: 180px;
+    margin: auto;
+}
+.mealInfo-ingreds li{
+    margin: 0.5rem 0;
+}
+#closeButtonMealInfo{
+    position: absolute;
+    padding: 10px;
+    background: transparent;
+    color: white;
+    border-radius: 50%;
+    border: 2px solid white;
+    top: 10px;
+    right: 10px;
+}
+/*  */
+.container-see-allFav{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #16222A;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to left, #3A6073, #16222A);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to left, #3A6073, #16222A); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    overflow: auto;
+    padding: 5px;
+    width: 400;
+}
+
+.see-allFavorites{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-auto-rows: 500px; /* fixed row height */
+  gap: 15px;
+ 
+
+
+}
+
+.favMealCard{
+    display: flex;
+    flex-direction: column;
+    /* margin: 1rem; */
+    
+
+}
+
+.favMealCard .img-ifav{
+    width: 100%;
+    /* padding: 4rem; */
+}
+
+.favMealCard .img-ifav img{
+    width: 100%;
+}
+
+
+.fav-idesc{
+   margin: 1rem 0 2rem;
+   overflow: hidden;
+   line-height: 1.5rem;
+   display: -webkit-box;
+   -webkit-line-clamp:7;           /* Limits to 2 lines */
+   -webkit-box-orient: vertical;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   /* padding: 0 20px; */
+}
+#closeButtonMealInfoFav{
+color: white;
+background: transparent;
+padding: 10px;
+border-radius: 50%;
+border: 2px solid white;
+margin-bottom: 10px;
+position: relative;
+left: 90%;
+}
+
+

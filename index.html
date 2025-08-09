@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
     <link rel="stylesheet" href="/css/font-awesome.min.css">
-
+    <!-- <script src="https://cdn.jsdelivr.net/npm/countries-and-nationalities@1.0.1/countries-and-nationalities.min.js" defer></script> -->
     <title>Recipe App</title>
 </head>
 <body>
@@ -21,11 +21,10 @@
         </div>
         <div class="search-filter-part">
              <div class="search-bar">
-            
-            <input type="search" name="" id=""> 
-            <i class="fa fa-search"></i> </div> 
+            <input type="search" name="" id="searchTerm"> 
+          </div> 
         
-        <button type="button"><i class="fa fa-sliders fa-lg" aria-hidden="true"></i></button>
+        <button type="button" id="searchID" >  <i class="fa fa-search" ></i> </button>
 
         </div>
 
@@ -34,16 +33,11 @@
         <div class="recommanded-part">
             <div class="header-recommanded">            
                 <h3 class="recommanded-part-title">Recommended</h3>
-                <div class="more-recommanded">See all</div>
+                <!-- <div class="more-recommanded">See all</div> -->
             </div>
             
-            <div class="meal-fav">
-            <div class="img-fav"><img src="https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg/medium" alt=""></div>
-            <div class="meal-fav-info">
-               <div class="header-fav"> <span class="title-fav">Vegetable soup.</span> <i class="fa fa-star"></i> <span class="num-ev">(4.5)</span></div>
-                <p class="fav-desc">Made with onions, garlic, carrs, celery, potatoes, green beans, zucchini, tomatoes, and vegetable broth, seasoned with thyme, basil, salt, and pepper.</p>
-              <div class="fav-footer"> <p>By David</p> <p><i class="fa fa-tag"></i></p> | <p class="clock"><i class="fa fa-clock-o fa-m"></i> </p><p>30 min</p>|<p class="check-circle"><i class="fa fa-check-circle"></i></p></div>
-            </div>
+            <div class="meal-fav" id="fav-meal">
+     
             
         </div>
        <div>
@@ -52,8 +46,8 @@
 
         <!-- Register Section -->
    
-        <div class="register-content-section">
-            <button class="icon-croix"><i class="fa fa-times fa-lg" aria-hidden="true"></i></button>
+        <div id="register-section" class="register-content-section">
+            <button id="closeBtn" class="icon-croix"><i class="fa fa-close fa-lg" aria-hidden="true"></i></button>
         <div class="register-img">
             <img src="assets/images/img-chef.png" alt="">
         </div>
@@ -67,46 +61,40 @@
    
 
        <div class="top-related">
-        <h2 class="top-related-title">Top Related</h2>
-        <div class="more-top-related">See all</div>
+        <h2 class="top-related-title">My Favorites </h2>
+        <div id="see-favorites" class="more-top-related">See all</div>
        </div>
 
-       <div class="meals-body"> 
-        <div class="meal-body ml-5">
-          <div class="meal-body-child">
-              <img src="https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg/medium" alt="">
-           <div class="evaluated-meal"> 
-            <p><i class="fa fa-star"></i>(5.0)</p>
-            <p><i class="fa fa-bookmark" aria-hidden="true"></i></p>
-        </div>
-          </div>
-            <div class="fa-meal-body">
-                <h3 class="fa-meal-body-title">Pepporoni Pizza</h3>
-                <p>13 ingredients</p>
-                <p>By Marcus Smith</p>
-                <p><i class="fa fa-clock-o"></i> 50 min</p>
-            </div>
-            
-        </div>
-  <div class="meal-body ml-5">
-          <div class="meal-body-child">
-              <img src="https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg/medium" alt="">
-           <div class="evaluated-meal"> 
-            <p><i class="fa fa-star"></i>(5.0)</p>
-            <p><i class="fa fa-bookmark" aria-hidden="true"></i></p>
-        </div>
-          </div>
-            <div class="fa-meal-body">
-                <h3 class="fa-meal-body-title">Pepporoni Pizza</h3>
-                <p>13 ingredients</p>
-                <p>By Marcus Smith</p>
-                <p><i class="fa fa-clock-o"></i> 50 min</p>
-            </div>
-            
+       <div id="favorites-meals" class="meals-body"> 
+     
+       </div>
+       <div class="search-list hidden" id="searchList">
+
+        <button id="closeButton"><i class="fa fa-close"></i></button>
+    <div class="search-part">
+             <div class="search-bar">
+            <input type="search" name="" id="searchTerm-id"> 
+          </div> 
+        
+        <button type="button" id="search-ID" >  <i class="fa fa-search" ></i> </button>
+
         </div>
 
+        <div id="mealsFounded"></div>
 
-       
+        
+         
+       </div>
+       <div class="mealInfo hidden ">
+        <button id="closeButtonMealInfo"><i class="fa fa-close"></i></button>
+
+
+       </div>
+       <div class="container-see-allFav hidden">
+         <button id="closeButtonMealInfoFav"><i class="fa fa-close"></i></button>
+        <div class="see-allFavorites">
+        
+       </div>
        </div>
     </div>
     
